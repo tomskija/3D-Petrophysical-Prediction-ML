@@ -183,3 +183,7 @@ _to_delete/
 # MLflow local stores
 mlruns/
 mlflow.db
+_old_devcontainer_tmp/
+
+# Dev container configs must be tracked
+!.devcontainer/*/devcontainer.json

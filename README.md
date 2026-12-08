@@ -62,7 +62,7 @@ git clone https://github.com/tomskija/3D-Petrophysical-Prediction-ML.git
 cd 3D-Petrophysical-Prediction-ML
 ```
 
-Open the folder in VS Code and select **Reopen in Container**. Docker Compose starts three services: the calculator, its FastAPI server, and an MLflow tracking server.
+Open the folder in VS Code and select **Reopen in Container**, then pick **standalone**. Docker Compose starts three services: the calculator, its FastAPI server, and an MLflow tracking server. If you have [ML-Dev-Workspace](https://github.com/tomskija/ML-Dev-Workspace) cloned next to this repo and running, pick **ML-Dev-Workspace** instead and this project joins the shared stack (shared MLflow and the ML Platform UI) without spinning up its own.
 
 **Run the calculator:**
 ```bash
@@ -137,7 +137,9 @@ See `tests/in_jsons/testCase01.json` for a full example. Generated data goes to 
 
 ```
 3D-Petrophysical-Prediction-ML/
-├── .devcontainer/devcontainer.json     # Dev container config
+├── .devcontainer/
+│   ├── standalone/                     # Runs this repo on its own
+│   └── workspace/                      # Joins the ML-Dev-Workspace stack
 ├── .github/workflows/ci.yml            # Builds the Docker stack, runs pytest and the calculator
 ├── rockPropCalculator/
 │   ├── Calculator.py                   # Orchestrator
